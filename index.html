@@ -9,8 +9,6 @@
 <style>
 :root{--hijau:#3E5641;--hijau2:#2E4231;--krem:#FAF7F0;--emas:#C6A15B}
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%;-webkit-tap-highlight-color:transparent}
-
-/* KUNCI LAYAR BIAR GAK GOYANG */
 html,body{width:100%;max-width:430px;margin:0 auto;overflow-x:hidden !important;position:relative;overscroll-behavior-x:none;touch-action:pan-y}
 html{scroll-behavior:smooth;background:#000}
 body{font-family:'Jost',sans-serif;background:#000;color:var(--hijau);text-align:center}
@@ -23,20 +21,34 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .btn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:99px;background:var(--hijau);color:#fff;text-decoration:none;border:1px solid var(--emas);font-family:'Jost';font-size:15px;cursor:pointer}
 .btn.putih{background:#fff;color:var(--hijau)}
 .btn:active{transform:scale(.96)}
-
-/* BACKGROUND VIDEO NEMPEL DARI OPENING SAMPE AKHIR */
 .main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:#000;pointer-events:none}
 .main-bg video{width:100%;height:100%;object-fit:cover;display:block}
 .main-bg::after{content:'';position:absolute;inset:0;background:rgba(250,247,240,.72)}
 .main-wrap{position:relative;z-index:1;width:100%;overflow-x:hidden}
 
-.cover{height:100svh;width:100%;max-width:430px;padding:0;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
-.cover video{width:100%;height:100%;object-fit:cover;display:block}
-.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,#00000099)}
-.cover .isi{position:absolute;left:0;right:0;bottom:8%;z-index:2;padding:0 24px;text-shadow:0 2px 20px #000}
-.cover h1{font-size:58px;line-height:1.05;margin:8px 0}
+/* ===== COVER BARU: ATAS MONOGRAM, TENGAH KOSONG, BAWAH KARTU KACA ===== */
+.cover{height:100svh;width:100%;max-width:430px;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.38),transparent 30%,transparent 55%,rgba(0,0,0,.55))}
 .cover.buka{transform:translateX(-50%) translateY(-100%);opacity:.3;pointer-events:none}
-.tamu{margin-top:16px;font-size:14px}.tamu b{display:block;font-size:19px;margin-top:4px}
+.cover-isi{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:46px 22px 34px}
+.cover-atas{text-shadow:0 2px 18px #000}
+.monogram{width:66px;height:66px;border:1px solid rgba(198,161,91,.9);border-radius:100px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:1px;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(5px)}
+.cover-atas .kecil{color:#fff}
+.cover-atas .garis{width:46px;height:1px;background:var(--emas);margin:14px auto 0}
+.cover-kartu{background:rgba(20,32,22,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:24px 20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cover-kartu .nama-atas,.cover-kartu .nama-bawah{font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1;letter-spacing:5px;text-transform:uppercase}
+.cover-kartu .dan-tengah{display:flex;align-items:center;gap:14px;margin:8px 6px}
+.cover-kartu .dan-tengah::before,.cover-kartu .dan-tengah::after{content:'';flex:1;height:1px;background:rgba(198,161,91,.75)}
+.cover-kartu .dan-tengah span{font-family:'Great Vibes',cursive;font-size:34px;color:var(--emas);line-height:1}
+.cover-kartu .tgl{display:inline-block;margin-top:14px;border:1px solid rgba(198,161,91,.8);border-radius:100px;padding:6px 18px;font-size:11px;letter-spacing:3px}
+.cover-kartu .tamu{margin-top:18px;font-size:12px;line-height:1.6;color:#EDEDED}
+.cover-kartu .tamu b{display:block;font-size:18px;color:#fff;margin-top:3px}
+.cover-kartu .btn{width:100%;margin-top:16px;padding:15px 30px}
+@keyframes coverTurun{0%{opacity:0;transform:translateY(-36px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes coverNaik{0%{opacity:0;transform:translateY(52px)}100%{opacity:1;transform:translateY(0)}}
+.cover-atas{animation:coverTurun 5.2s cubic-bezier(.16,1,.3,1) both;animation-delay:.6s}
+.cover-kartu{animation:coverNaik 5.2s cubic-bezier(.16,1,.3,1) both;animation-delay:1.8s}
 
 .muncul{opacity:0;filter:blur(12px);transform:translateX(-52px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .muncul.kanan{transform:translateX(52px)}
@@ -44,14 +56,11 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .muncul.atas{transform:translateY(52px)}
 .muncul.lihat{opacity:1;filter:blur(0);transform:none}
 .jeda1{transition-delay:.6s}.jeda2{transition-delay:1.8s}.jeda3{transition-delay:3s}
-
 .hitung{display:flex;gap:9px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .hitung div{width:71px;height:71px;border:1px solid var(--emas);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffffd9;box-shadow:0 8px 24px #3E56411a}
 .hitung b{font-family:'Cormorant Garamond';font-size:25px;line-height:1}
 .hitung span{font-size:9px;letter-spacing:2px;margin-top:3px}
 .dan{font-size:64px;color:var(--emas);line-height:1;text-align:center}
-
-/* KOTAK BRIDE, GROOM, LOVE STORY SAMA PERSIS */
 .love-item{margin:38px 0;position:relative;text-align:left}
 .love-item img{width:76%;height:340px;object-fit:cover;border-radius:999px 999px 18px 18px;display:block;border:1px solid var(--emas);padding:6px;background:#fff}
 .love-item.kiri img{margin-right:auto}
@@ -65,13 +74,11 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .love-card .ig{display:inline-block;margin-top:12px;background:var(--hijau);color:#fff;font-size:11px;font-weight:500;letter-spacing:1px;padding:7px 16px;border-radius:100px;text-decoration:none}
 .love-dot{width:13px;height:13px;border-radius:100px;background:var(--emas);border:3px solid var(--krem);margin:0 auto;box-shadow:0 0 0 1px var(--emas)}
 .love-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--emas),transparent);margin:0 auto}
-
 .kartu{background:#ffffffc4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #C6A15B70;border-radius:26px;padding:34px 22px;margin:20px 0;box-shadow:0 14px 35px #3E56411f;transform:rotate(-2deg) scale(.94);opacity:0;filter:blur(8px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .kartu.kanan{transform:rotate(2deg) scale(.94)}
 .kartu.lihat{transform:none;opacity:1;filter:blur(0)}
 .kartu h2{font-size:35px;margin:10px 0}
 .tanggal{font-family:'Cormorant Garamond';font-size:64px;line-height:1;color:var(--emas)}
-
 .galeri{columns:2;gap:10px;margin-top:24px}
 .galeri img{width:100%;border-radius:16px;margin-bottom:10px;display:block;cursor:pointer}
 #lightbox{display:none;position:fixed;inset:0;background:#000000e8;z-index:200;align-items:center;justify-content:center;padding:20px}
@@ -98,16 +105,23 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
 
 <div class="cover" id="cover">
   <video autoplay muted loop playsinline src="video-tangan.mp4"></video>
-  <div class="isi">
-    <p class="kecil">The Wedding Of</p>
-    <h1>Raka & Nadia</h1>
-    <p>12 . 12 . 2026</p>
-    <div class="tamu">Kepada Yth. Bapak/Ibu/Saudara/i<b id="namaTamu">Tamu Undangan</b></div>
-    <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+  <div class="cover-isi">
+    <div class="cover-atas">
+      <div class="monogram">R & N</div>
+      <p class="kecil">The Wedding Of</p>
+      <div class="garis"></div>
+    </div>
+    <div class="cover-kartu">
+      <div class="nama-atas">Raka</div>
+      <div class="dan-tengah"><span>&</span></div>
+      <div class="nama-bawah">Nadia</div>
+      <div><span class="tgl">12 . 12 . 2026</span></div>
+      <div class="tamu">Kepada Yth. Bapak/Ibu/Saudara/i<b id="namaTamu">Tamu Undangan</b></div>
+      <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+    </div>
   </div>
 </div>
 
-<!-- BACKGROUND VIDEO TETAP NEMPEL DI BELAKANG -->
 <div class="main-bg">
   <video autoplay muted loop playsinline src="video-tangan.mp4"></video>
 </div>
@@ -136,27 +150,14 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
 <section>
   <p class="kecil muncul">Mempelai</p>
   <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Bride & Groom</h2>
-
   <div class="love-item kiri muncul">
     <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700">
-    <div class="love-card">
-      <span class="year">THE BRIDE</span>
-      <h3>Nadia Putri, S.E.</h3>
-      <p>Putri dari<br>Bapak Ahmad Santoso<br>& Ibu Sari Dewi</p>
-      <a class="ig" href="https://instagram.com/" target="_blank">@nadia.putri</a>
-    </div>
+    <div class="love-card"><span class="year">THE BRIDE</span><h3>Nadia Putri, S.E.</h3><p>Putri dari<br>Bapak Ahmad Santoso<br>& Ibu Sari Dewi</p><a class="ig" href="https://instagram.com/" target="_blank">@nadia.putri</a></div>
   </div>
-
   <div class="dan script">&</div>
-
   <div class="love-item kanan muncul kanan">
     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700">
-    <div class="love-card">
-      <span class="year">THE GROOM</span>
-      <h3>Raka Pratama, S.T.</h3>
-      <p>Putra dari<br>Bapak Budi Pratama<br>& Ibu Rina Wulandari</p>
-      <a class="ig" href="https://instagram.com/" target="_blank">@raka.pratama</a>
-    </div>
+    <div class="love-card"><span class="year">THE GROOM</span><h3>Raka Pratama, S.T.</h3><p>Putra dari<br>Bapak Budi Pratama<br>& Ibu Rina Wulandari</p><a class="ig" href="https://instagram.com/" target="_blank">@raka.pratama</a></div>
   </div>
 </section>
 
@@ -164,16 +165,12 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
   <p class="kecil muncul">Save The Date</p>
   <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Waktu & Tempat</h2>
   <div class="kartu">
-    <p class="kecil">Akad Nikah</p>
-    <div class="tanggal">12</div>
-    <h2>Sabtu, Desember 2026</h2>
+    <p class="kecil">Akad Nikah</p><div class="tanggal">12</div><h2>Sabtu, Desember 2026</h2>
     <p>08.00 WIB - Selesai<br><br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p>
     <a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank">📍 Lihat Maps</a>
   </div>
   <div class="kartu kanan">
-    <p class="kecil">Resepsi</p>
-    <div class="tanggal">12</div>
-    <h2>Sabtu, Desember 2026</h2>
+    <p class="kecil">Resepsi</p><div class="tanggal">12</div><h2>Sabtu, Desember 2026</h2>
     <p>11.00 - 13.00 WIB<br><br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p>
     <a class="btn putih" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Raka+%26+Nadia&dates=20261212T040000Z/20261212T060000Z" target="_blank">📅 Simpan Tanggal</a>
   </div>
@@ -183,25 +180,21 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
   <p class="kecil muncul">Our Journey</p>
   <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Love Story</h2>
   <p class="muncul atas jeda2" style="margin-top:12px;line-height:1.7">"Cinta bukan tentang menemukan orang yang sempurna, tapi tentang melihat orang yang tidak sempurna dengan cara yang sempurna."</p>
-
   <div class="love-item kiri muncul">
     <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700">
     <div class="love-card"><span class="year">2022 • AWAL BERTEMU</span><h3>Pertemuan Pertama</h3><p>Awal cerita kami dimulai dari pertemuan sederhana yang tidak pernah kami duga akan menjadi sejauh ini.</p></div>
   </div>
   <div class="love-dot"></div><div class="love-line"></div>
-
   <div class="love-item kanan muncul kanan">
     <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700">
     <div class="love-card"><span class="year">2024 • MENJALIN KASIH</span><h3>Tumbuh Bersama</h3><p>Kami belajar saling memahami, saling menguatkan, dan memutuskan melangkah lebih serius.</p></div>
   </div>
   <div class="love-dot"></div><div class="love-line"></div>
-
   <div class="love-item kiri muncul">
     <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700">
     <div class="love-card"><span class="year">2025 • LAMARAN</span><h3>Janji Suci</h3><p>Di hadapan keluarga tercinta, Raka memohon restu. Dan dengan bahagia, Nadia berkata: iya.</p></div>
   </div>
   <div class="love-dot"></div><div class="love-line"></div>
-
   <div class="love-item kanan muncul zoom">
     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
     <div class="love-card"><span class="year">2026 • PERNIKAHAN</span><h3>Selamanya Dimulai</h3><p>Hari bahagia yang kami nantikan tiba. Bukan lagi aku dan kamu, tapi kita, selamanya.</p></div>
@@ -230,9 +223,7 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
   <input id="rsvpJumlah" type="number" min="1" max="5" placeholder="Jumlah tamu">
   <textarea id="rsvpPesan" rows="4" placeholder="Tulis ucapan & doa..."></textarea>
   <button class="btn" onclick="kirimRSVP()">Kirim Ucapan</button>
-  <div class="ucapan" id="daftarUcapan">
-    <div><span class="badge">Hadir</span><b>Contoh Tamu</b><p>Selamat ya, lancar sampai hari H!</p></div>
-  </div>
+  <div class="ucapan" id="daftarUcapan"><div><span class="badge">Hadir</span><b>Contoh Tamu</b><p>Selamat ya, lancar sampai hari H!</p></div></div>
 </section>
 
 <section class="muncul kanan">
