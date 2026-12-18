@@ -86,6 +86,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--emas)}
 .atm::after{content:'';position:absolute;width:190px;height:190px;border:1px solid #ffffff35;border-radius:50%;right:-70px;top:-90px}
 .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#E7C87E,#B98E45);margin:20px 0}
 .atm h2{font-size:31px;letter-spacing:2px}
+
+/* KARTU ALAMAT KADO FISIK */
+.kado-fisik{background:#ffffffd9;backdrop-filter:blur(10px);border:2px dashed #C6A15B99;border-radius:23px;padding:28px 22px;margin-top:26px;box-shadow:0 14px 35px #3E564122;text-align:center}
+.kado-fisik .ikon{font-size:38px;line-height:1}
+.kado-fisik h3{font-size:32px;margin:10px 0 6px}
+.kado-fisik .penerima{font-weight:500;font-size:16px}
+.kado-fisik .alamat{line-height:1.75;margin-top:8px}
+.kado-fisik .btn{width:100%}
+
 .penutup{color:#fff;padding:120px 24px;background:linear-gradient(#0000008c,#0000008c);text-align:center}
 .penutup h1{font-size:56px;margin:10px 0}
 #musikBtn{position:fixed;right:18px;bottom:18px;z-index:150;width:50px;height:50px;border-radius:50%;border:1px solid var(--emas);background:var(--hijau);color:#fff;font-size:20px;cursor:pointer;display:none;box-shadow:0 10px 25px #0004}
@@ -151,15 +160,12 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
 <section>
   <p class="kecil muncul">Save The Date</p>
   <h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Waktu & Tempat</h2>
-
-  <!-- COUNTDOWN DI BAWAH SAVE THE DATE -->
   <div class="hitung muncul atas jeda2">
     <div><b id="hari">00</b><span>HARI</span></div>
     <div><b id="jam">00</b><span>JAM</span></div>
     <div><b id="menit">00</b><span>MENIT</span></div>
     <div><b id="detik">00</b><span>DETIK</span></div>
   </div>
-
   <div class="kartu">
     <p class="kecil">Akad Nikah</p><div class="tanggal">12</div><h2>Sabtu, Desember 2026</h2>
     <p>08.00 WIB - Selesai<br><br><b>Gedung Serbaguna</b><br>Jl. Contoh No. 12, Jakarta</p>
@@ -224,12 +230,23 @@ footer{padding:24px;font-size:13px;opacity:.85;text-align:center}
 
 <section class="muncul kanan">
   <p class="kecil">Tanda Kasih</p>
-  <h2 style="font-size:44px;margin-top:10px">Amplop Digital</h2>
+  <h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
+
   <div class="atm"><p class="kecil">BCA</p><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Nadia Putri</p></div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
+
   <div class="atm"><p class="kecil">DANA</p><div class="chip"></div><h2>0812 3456 7890</h2><p style="margin-top:8px">a.n. Raka Pratama</p></div>
   <button class="btn putih" onclick="salin('081234567890')">Salin No. DANA</button>
+
+  <!-- ALAMAT RUMAH BUAT KIRIM KADO -->
+  <div class="kado-fisik">
+    <div class="ikon">🎁</div>
+    <h3>Kirim Kado Fisik</h3>
+    <p class="penerima">Penerima: Nadia Putri</p>
+    <p class="alamat">Jl. Contoh No. 12, RT 01/RW 02<br>Kel. Contoh, Kec. Contoh<br>Jakarta, 12345<br>No. HP: 0812-3456-7890</p>
+    <button class="btn" onclick="salin('Penerima: Nadia Putri, Jl. Contoh No. 12, RT 01/RW 02, Kel. Contoh, Kec. Contoh, Jakarta 12345, No. HP: 0812-3456-7890')">📋 Salin Alamat</button>
+  </div>
 </section>
 
 <div class="penutup muncul zoom">
@@ -291,8 +308,8 @@ function kirimRSVP(){
   document.getElementById('rsvpPesan').value = '';
   alert('Ucapan terkirim, terima kasih!');
 }
-function salin(nomor){
-  navigator.clipboard.writeText(nomor).then(()=>alert('Nomor berhasil disalin: ' + nomor));
+function salin(teks){
+  navigator.clipboard.writeText(teks).then(()=>alert('Berhasil disalin: ' + teks));
 }
 </script>
 </body>
