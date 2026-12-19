@@ -106,7 +106,8 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .kartu h2{font-size:35px;margin:10px 0}
 .tanggal{font-family:'Cormorant Garamond';font-size:64px;line-height:1;color:var(--emas)}
 .galeri{columns:2;gap:10px;margin-top:24px}
-.galeri img{width:100%;border-radius:16px;margin-bottom:10px;display:block;cursor:pointer;border:1px solid #C6A15B66}
+.galeri img,.galeri video{width:100%;border-radius:16px;margin-bottom:10px;display:block;cursor:pointer;border:1px solid #C6A15B66;break-inside:avoid}
+.galeri video{height:340px;object-fit:cover;background:#000}
 #lightbox{display:none;position:fixed;inset:0;background:#000000e8;z-index:200;align-items:center;justify-content:center;padding:20px}
 #lightbox img{max-width:100%;max-height:90svh;border-radius:14px}
 input,select,textarea{width:100%;padding:15px;margin:7px 0;border:1px solid #3E56414d;border-radius:15px;font-family:'Jost';font-size:15px;background:#ffffffd9;color:var(--hijau);outline:none}
@@ -195,6 +196,7 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
     <img onclick="zoomFoto(this)" src="gallery1.jpg">
     <img onclick="zoomFoto(this)" src="gallery2.jpg">
     <img onclick="zoomFoto(this)" src="gallery3.jpg">
+    <video autoplay muted loop playsinline src="gallery-video.mp4"></video>
     <img onclick="zoomFoto(this)" src="gallery4.jpg">
     <img onclick="zoomFoto(this)" src="gallery5.jpg">
     <img onclick="zoomFoto(this)" src="gallery6.jpg">
