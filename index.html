@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>The Wedding Of Raka & Nadia</title>
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -25,24 +26,50 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .main-bg video{width:100%;height:100%;object-fit:cover;display:block}
 .main-bg::after{content:'';position:absolute;inset:0;background:rgba(250,247,240,.72)}
 .main-wrap{position:relative;z-index:1;width:100%;overflow-x:hidden}
+
+/* ===== COVER: video & overlay ASLI, cuma penempatan + animasi ===== */
 .cover{height:100svh;width:100%;max-width:430px;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),transparent 32%,transparent 52%,rgba(0,0,0,.62))}
 .cover.buka{transform:translateX(-50%) translateY(-100%);opacity:.3;pointer-events:none}
-.cover-isi{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:48px 24px 38px;text-shadow:0 2px 20px rgba(0,0,0,.85)}
-.monogram{width:66px;height:66px;border:1px solid rgba(198,161,91,.95);border-radius:100px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:1px;background:rgba(0,0,0,.28);backdrop-filter:blur(4px)}
-.cover-atas .garis{width:46px;height:1px;background:var(--emas);margin:14px auto 0}
-.cover-tengah .script{font-size:64px;line-height:1.05}
-.cover-tengah .tgl{display:inline-block;margin-top:16px;border-top:1px solid rgba(198,161,91,.9);border-bottom:1px solid rgba(198,161,91,.9);padding:7px 20px;font-size:11px;letter-spacing:4px}
+.cover-isi{position:relative;z-index:2;height:100%;padding:40px 26px 38px;text-shadow:0 2px 20px rgba(0,0,0,.85);text-align:left}
+
+/* monogram pojok kiri atas */
+.monogram{position:absolute;top:38px;left:26px;width:62px;height:62px;border:1px solid rgba(198,161,91,.95);border-radius:100px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:1px;background:rgba(0,0,0,.28);backdrop-filter:blur(4px);animation:monogramMasuk 2.8s cubic-bezier(.16,1,.3,1) both .4s}
+.monogram::after{content:'';position:absolute;inset:-7px;border:1px dashed rgba(198,161,91,.7);border-radius:100px;animation:putarPelan 18s linear infinite}
+@keyframes monogramMasuk{from{opacity:0;transform:translateY(-30px) rotate(-14deg) scale(.85)}to{opacity:1;transform:none}}
+@keyframes putarPelan{to{transform:rotate(360deg)}}
+
+/* tulisan kecil pojok kanan atas */
+.cover-label{position:absolute;top:52px;right:26px;text-align:right;animation:labelMasuk 2.8s cubic-bezier(.16,1,.3,1) both 1s}
+.cover-label .garis{width:0;height:1px;background:var(--emas);margin:12px 0 0 auto;animation:garisPanjang 2.2s cubic-bezier(.16,1,.3,1) both 2s}
+@keyframes labelMasuk{from{opacity:0;letter-spacing:12px;transform:translateX(34px)}to{opacity:1;letter-spacing:4px;transform:none}}
+@keyframes garisPanjang{to{width:58px}}
+
+/* tanggal tegak sisi kanan */
+.cover-tgl{position:absolute;right:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:11px;letter-spacing:6px;animation:tglMasuk 3s cubic-bezier(.16,1,.3,1) both 2.6s}
+@keyframes tglMasuk{from{opacity:0;transform:translateY(-38%)}to{opacity:1;transform:translateY(-50%)}}
+
+/* nama mempelai kiri tengah-bawah */
+.cover-nama{position:absolute;left:26px;right:64px;bottom:196px}
+.cover-nama .baris{overflow:hidden;padding:6px 0}
+.cover-nama .script{font-size:72px;line-height:1.02;display:block;background:linear-gradient(100deg,#fff 30%,#F0D9A8 48%,#C6A15B 52%,#fff 68%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.75));animation:namaNaik 3.2s cubic-bezier(.16,1,.3,1) both, kilauEmas 5s ease-in-out infinite}
+.cover-nama .baris:nth-child(1) .script{animation-delay:1.5s,4.8s}
+.cover-nama .baris:nth-child(2) .script{animation-delay:2.1s,5.2s}
+@keyframes namaNaik{from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:none}}
+@keyframes kilauEmas{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+
+/* tamu + tombol bawah */
+.cover-bawah{position:absolute;left:26px;right:26px;bottom:38px;animation:bawahNaik 3.2s cubic-bezier(.16,1,.3,1) both 3s}
 .cover-bawah .tamu{font-size:12px;line-height:1.65}
-.cover-bawah .tamu b{display:block;font-size:19px;margin-top:3px}
-.cover-bawah .btn{width:100%;max-width:320px;padding:15px 30px;background:rgba(62,86,65,.88);backdrop-filter:blur(6px)}
-@keyframes coverTurun{0%{opacity:0;transform:translateY(-36px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes coverZoom{0%{opacity:0;transform:scale(.93) translateY(22px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes coverNaik{0%{opacity:0;transform:translateY(52px)}100%{opacity:1;transform:translateY(0)}}
-.cover-atas{animation:coverTurun 5.2s cubic-bezier(.16,1,.3,1) both;animation-delay:.6s}
-.cover-tengah{animation:coverZoom 5.2s cubic-bezier(.16,1,.3,1) both;animation-delay:1.8s}
-.cover-bawah{animation:coverNaik 5.2s cubic-bezier(.16,1,.3,1) both;animation-delay:3s}
+.cover-bawah .tamu b{display:block;font-size:20px;margin-top:3px}
+.cover-bawah .btn{width:100%;padding:16px;background:rgba(62,86,65,.88);backdrop-filter:blur(6px);position:relative;overflow:hidden;animation:denyut 2.8s ease-in-out infinite 5s}
+.cover-bawah .btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite 5.4s}
+@keyframes bawahNaik{from{opacity:0;filter:blur(10px);transform:translateY(64px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes shine{0%{left:-80%}45%,100%{left:130%}}
+@keyframes denyut{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,.45)}50%{box-shadow:0 0 0 9px rgba(198,161,91,0)}}
+
+/* ===== ISI ===== */
 .muncul{opacity:0;filter:blur(12px);transform:translateX(-52px);transition:all 5.2s cubic-bezier(.16,1,.3,1)}
 .muncul.kanan{transform:translateX(52px)}
 .muncul.zoom{transform:scale(.93) translateY(22px)}
@@ -86,6 +113,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--emas)}
 .atm::after{content:'';position:absolute;width:190px;height:190px;border:1px solid #ffffff35;border-radius:50%;right:-70px;top:-90px}
 .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#E7C87E,#B98E45);margin:20px 0}
 .atm h2{font-size:31px;letter-spacing:2px}
+.logo-bank{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:8px 16px;box-shadow:0 6px 16px #0003;position:relative;z-index:1}
+.logo-bca{font-family:Arial,sans-serif;font-weight:900;font-style:italic;font-size:24px;letter-spacing:1px;color:#0066AE;line-height:1;display:inline-flex;align-items:center}
+.logo-bca::after{content:'';width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid #0066AE;margin-left:5px}
+.logo-dana{font-family:Arial,sans-serif;font-weight:900;font-size:22px;letter-spacing:1px;color:#108EE9;line-height:1}
+.logo-dana i{font-style:normal;color:#0B6FB8}
 .kado-fisik{background:#ffffffd9;backdrop-filter:blur(10px);border:2px dashed #C6A15B99;border-radius:23px;padding:28px 22px;margin-top:26px;box-shadow:0 14px 35px #3E564122;text-align:center}
 .kado-fisik .ikon{font-size:38px;line-height:1}
 .kado-fisik h3{font-size:32px;margin:10px 0 6px}
@@ -105,14 +137,15 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
 <div class="cover" id="cover">
   <video autoplay muted loop playsinline src="video-tangan.mp4"></video>
   <div class="cover-isi">
-    <div class="cover-atas">
-      <div class="monogram">R & N</div>
+    <div class="monogram">R & N</div>
+    <div class="cover-label">
       <p class="kecil">The Wedding Of</p>
       <div class="garis"></div>
     </div>
-    <div class="cover-tengah">
-      <div class="script">Raka<br>& Nadia</div>
-      <div><span class="tgl">12 . 12 . 2027</span></div>
+    <div class="cover-tgl">MINGGU · 12 . 12 . 2027</div>
+    <div class="cover-nama">
+      <div class="baris"><span class="script">Raka</span></div>
+      <div class="baris"><span class="script">& Nadia</span></div>
     </div>
     <div class="cover-bawah">
       <div class="tamu">Kepada Yth. Bapak/Ibu/Saudara/i<b id="namaTamu">Tamu Undangan</b></div>
@@ -121,10 +154,7 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
   </div>
 </div>
 
-<div class="main-bg">
-  <video autoplay muted loop playsinline src="video-tangan.mp4"></video>
-</div>
-
+<div class="main-bg"><video autoplay muted loop playsinline src="video-tangan.mp4"></video></div>
 <audio id="musik" loop src="musik.mp3"></audio>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
 
@@ -229,9 +259,9 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
   <p class="kecil">Tanda Kasih</p>
   <h2 style="font-size:44px;margin-top:10px">Wedding Gift</h2>
   <p style="margin-top:12px;line-height:1.7">Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat melalui:</p>
-  <div class="atm"><p class="kecil">BCA</p><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Nadia Putri</p></div>
+  <div class="atm"><span class="logo-bank"><span class="logo-bca">BCA</span></span><div class="chip"></div><h2>1234 5678 90</h2><p style="margin-top:8px">a.n. Nadia Putri</p></div>
   <button class="btn" onclick="salin('1234567890')">Salin No. Rekening</button>
-  <div class="atm"><p class="kecil">DANA</p><div class="chip"></div><h2>0812 3456 7890</h2><p style="margin-top:8px">a.n. Raka Pratama</p></div>
+  <div class="atm"><span class="logo-bank"><span class="logo-dana">D<i>A</i>NA</span></span><div class="chip"></div><h2>0812 3456 7890</h2><p style="margin-top:8px">a.n. Raka Pratama</p></div>
   <button class="btn putih" onclick="salin('081234567890')">Salin No. DANA</button>
   <div class="kado-fisik">
     <div class="ikon">🎁</div>
@@ -267,6 +297,7 @@ function bukaUndangan(){
   musik.play().catch(()=>{});
   musikBtn.classList.add('muter');
   window.scrollTo({top:0});
+  setTimeout(mulaiAnimasi, 700);
 }
 function toggleMusik(){
   if(musik.paused){ musik.play(); musikBtn.classList.add('muter'); }
@@ -275,9 +306,12 @@ function toggleMusik(){
 const pengamat = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('lihat'); });
 },{threshold:.16});
-document.querySelectorAll('.muncul,.kartu').forEach(el=>pengamat.observe(el));
-
-// COUNTDOWN KE 12 DESEMBER 2027
+let animasiJalan = false;
+function mulaiAnimasi(){
+  if(animasiJalan) return;
+  animasiJalan = true;
+  document.querySelectorAll('.muncul,.kartu').forEach(el=>pengamat.observe(el));
+}
 const tujuan = new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){
   let sisa = Math.max(0, Math.floor((tujuan - Date.now())/1000));
