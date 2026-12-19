@@ -78,6 +78,10 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .muncul.atas{transform:translateY(52px)}
 .muncul.lihat{opacity:1;filter:blur(0);transform:none}
 .jeda1{transition-delay:.6s}.jeda2{transition-delay:1.8s}.jeda3{transition-delay:3s}
+.foto-utama{width:78%;max-width:290px;margin:26px auto 8px;position:relative}
+.foto-utama img{width:100%;height:380px;object-fit:cover;object-position:center top;border-radius:999px 999px 20px 20px;display:block;border:1px solid var(--emas);padding:7px;background:#fff;box-shadow:0 22px 45px #3E564133}
+.foto-utama::after{content:'';position:absolute;inset:-12px;border:1px dashed #C6A15B99;border-radius:999px 999px 26px 26px;pointer-events:none}
+.foto-utama .monogram-utama{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:52px;height:52px;border-radius:100px;background:var(--hijau);color:#fff;border:1px solid var(--emas);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;box-shadow:0 12px 26px #2E423140;z-index:2}
 .hitung{display:flex;gap:9px;justify-content:center;margin:26px 0 6px;flex-wrap:wrap}
 .hitung div{width:71px;height:71px;border:1px solid var(--emas);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffffd9;box-shadow:0 8px 24px #3E56411a}
 .hitung b{font-family:'Cormorant Garamond';font-size:25px;line-height:1}
@@ -153,12 +157,15 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
 <audio id="musik" loop src="musik.mp3"></audio>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
 <div class="main-wrap">
-<section class="muncul atas" style="min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px">
-  <p class="kecil">The Wedding Of</p><h1 style="font-size:56px;line-height:1.05;margin:10px 0">Raka & Nadia</h1><p>12 . 12 . 2027</p>
-  <p class="script" style="font-size:42px;margin-top:36px">Assalamu'alaikum</p>
-  <p style="margin-top:16px;line-height:1.8">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
-  <p style="margin-top:20px;font-style:italic;line-height:1.8">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
-  <p class="kecil" style="margin-top:12px">QS. Ar-Rum : 21</p>
+<section style="padding-top:56px;padding-bottom:60px">
+  <p class="kecil muncul atas">The Wedding Of</p>
+  <div class="foto-utama muncul zoom jeda1"><img src="couple.jpg" alt="Raka & Nadia"><div class="monogram-utama">R & N</div></div>
+  <h1 class="muncul atas jeda2" style="font-size:56px;line-height:1.05;margin:38px 0 8px">Raka & Nadia</h1>
+  <p class="muncul atas jeda3">12 . 12 . 2027</p>
+  <p class="script muncul atas" style="font-size:42px;margin-top:52px">Assalamu'alaikum</p>
+  <p class="muncul atas" style="margin-top:16px;line-height:1.8">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
+  <p class="muncul atas" style="margin-top:20px;font-style:italic;line-height:1.8">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
+  <p class="kecil muncul atas" style="margin-top:12px">QS. Ar-Rum : 21</p>
 </section>
 <section>
   <p class="kecil muncul">Mempelai</p><h2 class="muncul jeda1" style="font-size:44px;margin-top:10px">Bride & Groom</h2>
