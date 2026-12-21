@@ -40,8 +40,8 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .main-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(7px) saturate(.85);transform:scale(1.12)}
 .main-bg::after{content:'';position:absolute;inset:0;background:rgba(250,247,240,.86)}
 #daun{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:2;overflow:hidden;pointer-events:none}
-#daun span{position:absolute;top:-30px;width:13px;height:13px;background:linear-gradient(135deg,#8FA98F,#3E5641);border-radius:0 100% 0 100%;opacity:0;animation:daunJatuh linear infinite}
-@keyframes daunJatuh{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:.55}50%{transform:translate3d(34px,52dvh,0) rotate(200deg)}92%{opacity:.4}100%{transform:translate3d(-18px,105dvh,0) rotate(380deg);opacity:0}}
+#daun span{position:absolute;top:-30px;background:linear-gradient(135deg,#7FA37F,#3E5641);border-radius:0 100% 0 100%;opacity:0;animation:daunJatuh linear infinite}
+@keyframes daunJatuh{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:.35}50%{transform:translate3d(34px,52dvh,0) rotate(200deg)}92%{opacity:.28}100%{transform:translate3d(-18px,105dvh,0) rotate(380deg);opacity:0}}
 .main-wrap{position:relative;z-index:1;width:100%;overflow-x:hidden}
 .cover{height:100svh;width:100%;max-width:430px;position:fixed;inset:0;left:50%;transform:translateX(-50%);z-index:99;color:#fff;overflow:hidden;background:#243626;transition:transform 1.8s cubic-bezier(.22,1,.36,1),opacity 1.8s ease}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -139,14 +139,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--emas)}
 .kado-fisik .penerima{font-weight:500;font-size:16px}
 .kado-fisik .alamat{line-height:1.75;margin-top:8px}
 .kado-fisik .btn{width:100%}
-.penutup{color:#fff;padding:90px 24px 110px;background:linear-gradient(rgba(46,66,49,.72),rgba(46,66,49,.88));text-align:center;border-radius:36px 36px 0 0}
-.penutup .foto-akhir{width:62%;max-width:230px;margin:0 auto 30px}
-.penutup .foto-akhir img{width:100%;height:290px;object-fit:cover;object-position:center top;border-radius:999px 999px 18px 18px;border:1px solid var(--emas);padding:6px;background:#fff;display:block}
-.penutup h1{font-size:56px;margin:10px 0}
+.penutup{color:#fff;margin:0 18px;padding:52px 24px 58px;background:linear-gradient(rgba(46,66,49,.78),rgba(46,66,49,.92));text-align:center;border-radius:32px;border:1px solid #C6A15B70;box-shadow:0 18px 40px #2E423133}
+.penutup .foto-akhir{width:52%;max-width:190px;margin:0 auto 24px}
+.penutup .foto-akhir img{width:100%;height:235px;object-fit:cover;object-position:center top;border-radius:999px 999px 18px 18px;border:1px solid var(--emas);padding:6px;background:#fff;display:block}
+.penutup h1{font-size:48px;margin:8px 0}
 #musikBtn{position:fixed;right:18px;bottom:18px;z-index:150;width:50px;height:50px;border-radius:50%;border:1px solid var(--emas);background:var(--hijau);color:#fff;font-size:20px;cursor:pointer;display:none;box-shadow:0 10px 25px #0004}
 #musikBtn.muter{animation:putar 3s linear infinite}
 @keyframes putar{to{transform:rotate(360deg)}}
-footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
+footer{padding:30px 24px 44px;font-size:13px;opacity:.9;text-align:center}
 </style>
 </head>
 <body class="terkunci">
@@ -234,9 +234,9 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
 </section>
 <div class="penutup muncul zoom">
   <div class="foto-akhir"><img src="couple.jpg" alt="Raka & Nadia"></div>
-  <p class="script" style="font-size:46px">Thank You</p><h1>Raka & Nadia</h1>
+  <p class="script" style="font-size:42px">Thank You</p><h1>Raka & Nadia</h1>
   <p style="line-height:1.8">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-  <p style="margin-top:18px">Kami yang berbahagia,<br><b>Keluarga Besar Kedua Mempelai</b></p>
+  <p style="margin-top:16px">Kami yang berbahagia,<br><b>Keluarga Besar Kedua Mempelai</b></p>
 </div>
 <footer><div style="width:50px;height:1px;background:var(--emas);margin:0 auto 18px"></div>Undangan Website by undangandigital.id</footer>
 </div>
@@ -244,7 +244,7 @@ footer{padding:24px 24px 40px;font-size:13px;opacity:.9;text-align:center}
 const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('namaTamu').textContent=tamu;
 const musik=document.getElementById('musik'),musikBtn=document.getElementById('musikBtn'),videoCover=document.getElementById('videoCover');
 const wadahDaun=document.getElementById('daun');
-for(let i=0;i<10;i++){const d=document.createElement('span');const ukuran=8+Math.random()*9;d.style.left=(Math.random()*96)+'%';d.style.width=ukuran+'px';d.style.height=ukuran+'px';d.style.animationDuration=(11+Math.random()*9)+'s';d.style.animationDelay=(-Math.random()*16)+'s';wadahDaun.appendChild(d)}
+for(let i=0;i<5;i++){const d=document.createElement('span');const ukuran=12+Math.random()*7;d.style.left=(Math.random()*94)+'%';d.style.width=ukuran+'px';d.style.height=ukuran+'px';d.style.animationDuration=(14+Math.random()*8)+'s';d.style.animationDelay=(-Math.random()*18)+'s';wadahDaun.appendChild(d)}
 function bukaUndangan(){document.getElementById('cover').classList.add('buka');document.body.classList.remove('terkunci');musikBtn.style.display='block';musik.play().catch(()=>{});musikBtn.classList.add('muter');window.scrollTo({top:0});setTimeout(mulaiAnimasi,700);setTimeout(()=>videoCover.pause(),2200)}
 function toggleMusik(){if(musik.paused){musik.play();musikBtn.classList.add('muter')}else{musik.pause();musikBtn.classList.remove('muter')}}
 const pengamat=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lihat');pengamat.unobserve(x.target)}})},{threshold:.14});
