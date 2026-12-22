@@ -37,8 +37,8 @@ section{padding:75px 24px;max-width:430px;margin:auto;position:relative}
 .btn.putih{background:#fff;color:var(--hijau)}
 .btn:active{transform:scale(.96)}
 .main-bg{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:0;overflow:hidden;background:var(--krem);pointer-events:none}
-.main-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(7px) saturate(.85);transform:scale(1.12)}
-.main-bg::after{content:'';position:absolute;inset:0;background:rgba(250,247,240,.86)}
+.main-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) saturate(1.05);transform:scale(1.06)}
+.main-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(250,247,240,.6) 0%,rgba(250,247,240,.48) 55%,rgba(250,247,240,.32) 100%)}
 #daun{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100dvh;z-index:2;overflow:hidden;pointer-events:none}
 #daun span{position:absolute;top:-30px;background:linear-gradient(135deg,#7FA37F,#3E5641);border-radius:0 100% 0 100%;opacity:0;animation:daunJatuh linear infinite}
 @keyframes daunJatuh{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:.35}50%{transform:translate3d(34px,52dvh,0) rotate(200deg)}92%{opacity:.28}100%{transform:translate3d(-18px,105dvh,0) rotate(380deg);opacity:0}}
@@ -149,6 +149,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--emas)}
 #musikBtn.muter{animation:putar 3s linear infinite}
 @keyframes putar{to{transform:rotate(360deg)}}
 footer{padding:30px 24px 44px;font-size:13px;opacity:.9;text-align:center}
+/* === TAHAN BANTING BV02 === */
+.foto-utama img,.love-item img,.galeri img,.penutup .foto-akhir img{filter:saturate(.82) contrast(1.06) brightness(1.02) sepia(.16) hue-rotate(-10deg);object-position:center 18%}
+.foto-utama img{height:340px}
+.love-item img{height:300px}
 </style>
 </head>
 <body class="terkunci">
