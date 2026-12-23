@@ -229,7 +229,8 @@ section>h1,section>h2{text-shadow:0 1px 12px rgba(250,247,240,.95),0 0 26px rgba
 <div id="lightbox" onclick="this.style.display='none'"><img id="fotoZoom"></div>
 <section class="muncul"><p class="kecil">Konfirmasi Kehadiran</p><h2 style="font-size:44px;margin:10px 0 18px">RSVP & Ucapan</h2>
   <input id="rsvpNama" placeholder="Nama kamu"><select id="rsvpHadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
-  <input id="rsvpJumlah" type="number" min="1" max="5" placeholder="Jumlah tamu"><textarea id="rsvpPesan" rows="4" placeholder="Tulis ucapan & doa..."></textarea>
+  <select id="rsvpJumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option><option value="4">4 Orang</option><option value="5">5 Orang</option></select>
+  <textarea id="rsvpPesan" rows="4" placeholder="Tulis ucapan & doa..."></textarea>
   <button class="btn" onclick="kirimRSVP()">Kirim Ucapan</button>
   <div class="ucapan" id="daftarUcapan"><div><span class="badge">Hadir</span><b>Contoh Tamu</b><p>Selamat ya, lancar sampai hari H!</p></div></div>
 </section>
@@ -252,7 +253,7 @@ section>h1,section>h2{text-shadow:0 1px 12px rgba(250,247,240,.95),0 0 26px rgba
 <footer><div style="width:50px;height:1px;background:var(--emas);margin:0 auto 18px"></div>Undangan Website by undangandigital.id</footer>
 </div>
 <script>
-const tamu=new URLSearchParams(location.search).get('to');if(tamu)document.getElementById('namaTamu').textContent=tamu;
+const tamu=new URLSearchParams(location.search).get('to');if(tamu){document.getElementById('namaTamu').textContent=tamu;document.getElementById('rsvpNama').value=tamu}
 const musik=document.getElementById('musik'),musikBtn=document.getElementById('musikBtn'),videoCover=document.getElementById('videoCover');
 const wadahDaun=document.getElementById('daun');
 for(let i=0;i<5;i++){const d=document.createElement('span');const ukuran=12+Math.random()*7;d.style.left=(Math.random()*94)+'%';d.style.width=ukuran+'px';d.style.height=ukuran+'px';d.style.animationDuration=(14+Math.random()*8)+'s';d.style.animationDelay=(-Math.random()*18)+'s';wadahDaun.appendChild(d)}
@@ -264,7 +265,37 @@ const tujuan=new Date('2027-12-12T08:00:00+07:00').getTime();
 function hitungMundur(){let s=Math.max(0,Math.floor((tujuan-Date.now())/1000));const p=n=>String(n).padStart(2,'0');hari.textContent=p(Math.floor(s/86400));jam.textContent=p(Math.floor(s/3600)%24);menit.textContent=p(Math.floor(s/60)%60);detik.textContent=p(s%60)}
 hitungMundur();setInterval(hitungMundur,1000);
 function zoomFoto(img){fotoZoom.src=img.src;lightbox.style.display='flex'}
-function kirimRSVP(){const n=rsvpNama.value.trim(),h=rsvpHadir.value,p=rsvpPesan.value.trim();if(!n||!p){alert('Isi nama dan ucapan dulu ya');return}const k=document.createElement('div');k.innerHTML='<span class="badge"></span><b></b><p></p>';k.querySelector('.badge').textContent=h;k.querySelector('b').textContent=n;k.querySelector('p').textContent=p;daftarUcapan.prepend(k);rsvpPesan.value='';alert('Ucapan terkirim, terima kasih!')}
+const RSVP_URL='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
+const SLUG='demo-bv02';
+function tampilkanUcapan(n,h,j,p,prepend){
+  const k=document.createElement('div');
+  k.innerHTML='<span class="badge"></span><b></b><p></p>';
+  k.querySelector('.badge').textContent=h+(j?' • '+j+' Orang':'');
+  k.querySelector('b').textContent=n;
+  k.querySelector('p').textContent=p;
+  if(prepend)daftarUcapan.prepend(k);else daftarUcapan.append(k);
+}
+async function kirimRSVP(){
+  const n=rsvpNama.value.trim(),h=rsvpHadir.value,j=rsvpJumlah.value,p=rsvpPesan.value.trim();
+  if(!n||!p){alert('Isi nama dan ucapan dulu ya');return}
+  try{
+    await fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:SLUG,nama:n,hadir:h,jumlah:j,pesan:p})});
+    tampilkanUcapan(n,h,j,p,true);
+    rsvpPesan.value='';
+    alert('Ucapan terkirim, terima kasih!');
+  }catch(e){alert('Gagal terkirim, coba lagi ya')}
+}
+async function muatUcapan(){
+  try{
+    const r=await fetch(RSVP_URL+'?slug='+SLUG);
+    const j=await r.json();
+    if(j.ok&&j.data.length){
+      daftarUcapan.innerHTML='';
+      j.data.forEach(d=>tampilkanUcapan(d.nama,d.hadir,d.jumlah,d.pesan,false));
+    }
+  }catch(e){}
+}
+muatUcapan();
 function salin(t){navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin: '+t))}
 </script>
 </body>
